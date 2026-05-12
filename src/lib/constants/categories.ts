@@ -1,0 +1,102 @@
+export const categories = {
+    dresses: {
+        id: "dresses",
+        name: "Dresses",
+        slug: "dresses",
+        icon: "👗",
+        description: "All styles & occasions",
+        subcategories: [
+            { name: "Maxi Dresses", slug: "maxi-dresses" },
+            { name: "Midi Dresses", slug: "midi-dresses" },
+            { name: "Mini Dresses", slug: "mini-dresses" },
+            { name: "Bodycon Dresses", slug: "bodycon" },
+            { name: "A-Line Dresses", slug: "a-line" },
+            { name: "Casual Dresses", slug: "casual-dresses" },
+            { name: "Evening Dresses", slug: "evening-dresses" },
+            { name: "Work Dresses", slug: "work-dresses" },
+        ],
+    },
+    tops: {
+        id: "tops",
+        name: "Tops & Blouses",
+        slug: "tops",
+        icon: "👚",
+        description: "Casual to formal",
+        subcategories: [
+            { name: "Crop Tops", slug: "crop-tops" },
+            { name: "Blouses", slug: "blouses" },
+            { name: "Shirts", slug: "shirts" },
+            { name: "T-Shirts", slug: "t-shirts" },
+            { name: "Tank Tops", slug: "tank-tops" },
+            { name: "Off-Shoulder", slug: "off-shoulder" },
+            { name: "Sweaters", slug: "sweaters" },
+            { name: "Cardigans", slug: "cardigans" },
+        ],
+    },
+    bottoms: {
+        id: "bottoms",
+        name: "Bottoms",
+        slug: "bottoms",
+        icon: "👖",
+        description: "Skirts, trousers & more",
+        subcategories: [
+            { name: "Trousers", slug: "trousers" },
+            { name: "Jeans", slug: "jeans" },
+            { name: "Skirts", slug: "skirts" },
+            { name: "Shorts", slug: "shorts" },
+            { name: "Joggers", slug: "joggers" },
+            { name: "Leggings", slug: "leggings" },
+            { name: "Pencil Skirts", slug: "pencil-skirts" },
+            { name: "Wide Leg Pants", slug: "wide-leg" },
+        ],
+    },
+    sets: {
+        id: "sets",
+        name: "Sets & Co-ords",
+        slug: "sets",
+        icon: "🧥",
+        description: "Matching sets for effortless style",
+        subcategories: [
+            { name: "Two-Piece Sets", slug: "two-piece" },
+            { name: "Co-ord Sets", slug: "coord" },
+            { name: "Blazer Sets", slug: "blazer-sets" },
+            { name: "Jumpsuits", slug: "jumpsuits" },
+            { name: "Playsuits", slug: "playsuits" },
+        ],
+    },
+    accessories: {
+        id: "accessories",
+        name: "Accessories",
+        slug: "accessories",
+        icon: "👜",
+        description: "Complete your look",
+        subcategories: [
+            { name: "Bags", slug: "bags" },
+            { name: "Jewelry", slug: "jewelry" },
+            { name: "Scarves", slug: "scarves" },
+            { name: "Hats", slug: "hats" },
+            { name: "Belts", slug: "belts" },
+        ],
+        comingSoon: true,
+    },
+    mens: {
+        id: "mens",
+        name: "Men's Closet",
+        slug: "mens",
+        icon: "🧔",
+        description: "Coming soon — premium men's collection",
+        comingSoon: true,
+    },
+} as const;
+
+export const categoryList = Object.values(categories).map((cat) => ({
+    id: cat.id,
+    name: cat.name,
+    slug: cat.slug,
+    icon: cat.icon,
+    description: cat.description,
+    comingSoon: cat.comingSoon || false,
+}));
+
+export type CategoryKey = keyof typeof categories;
+export type Category = typeof categories[CategoryKey];

@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 280 40% 15%;
+        --card: 0 0% 100%;
+        --card-foreground: 280 40% 15%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 280 40% 15%;
+        --primary: 280 45% 55%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 280 30% 92%;
+        --secondary-foreground: 280 45% 35%;
+        --muted: 280 20% 96%;
+        --muted-foreground: 280 15% 45%;
+        --accent: 280 30% 92%;
+        --accent-foreground: 280 45% 35%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 280 25% 88%;
+        --input: 280 25% 88%;
+        --ring: 280 45% 55%;
+        --radius: 0.5rem;
+    }
+
+    .dark {
+        --background: 280 40% 10%;
+        --foreground: 280 20% 90%;
+        --card: 280 40% 12%;
+        --card-foreground: 280 20% 90%;
+        --popover: 280 40% 12%;
+        --popover-foreground: 280 20% 90%;
+        --primary: 280 45% 60%;
+        --primary-foreground: 280 40% 10%;
+        --secondary: 280 30% 20%;
+        --secondary-foreground: 280 20% 90%;
+        --muted: 280 30% 20%;
+        --muted-foreground: 280 20% 70%;
+        --accent: 280 30% 20%;
+        --accent-foreground: 280 20% 90%;
+        --destructive: 0 62% 45%;
+        --destructive-foreground: 280 20% 90%;
+        --border: 280 30% 25%;
+        --input: 280 30% 25%;
+        --ring: 280 45% 60%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Josefin Sans', sans-serif;
+        overflow-x: hidden;
+        cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #9B6EC8;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.15s ease;
+    }
+
+    .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid #9B6EC8;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition: transform 0.35s ease, width 0.2s, height 0.2s;
+        opacity: 0.5;
+    }
+
+    /* Hide default cursor on interactive elements */
+    a, button, [role="button"], .cursor-pointer {
+        cursor: none;
+    }
+}
+
+@layer utilities {
+    /* Hide scrollbar but keep functionality */
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Text balance */
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    /* Loading animation */
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    .shimmer {
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+}

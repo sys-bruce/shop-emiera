@@ -1,0 +1,30 @@
+# www.robotstxt.org
+# Allow all crawlers
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://shopemiera.com/sitemap.xml
+
+# Crawl delay (be respectful)
+Crawl-delay: 1
+
+# Disallow admin paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /account/
+
+# Disallow cart and session pages
+Disallow: /cart
+Disallow: /wishlist
+
+# User-agent: Googlebot
+# Allow: /
+# Crawl-delay: 0.5
+
+# User-agent: Googlebot-Image
+# Allow: /*.jpg$
+# Allow: /*.png$
+# Allow: /*.webp$
